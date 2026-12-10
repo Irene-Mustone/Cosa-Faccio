@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Cosa faccio sabato?</title>
+<meta name="claude:search" content="Decisore per il fine settimana tra Luinese, Varese, Varesotto e Lombardia, con idee anche da fare a casa: filtri per meteo, con chi, tempo e budget, e un pulsante che propone un’idea a caso con possibilità di chiederne un’altra. Gite, musei, passeggiate, laghi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sabato"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#16181d;--sf:#1f232b;--sf2:#2a2f39;--ln:#363c48;--tx:#ecebe6;--mu:#a2a7b3;--ac:#8fd0b0;--ac2:#f0b86e;--bad:#e46f6f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+h1,h3{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:16px;display:grid;gap:16px}
+@media(min-width:900px){.wrap{grid-template-columns:290px 1fr;align-items:start}.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:1.9rem}
+button,input{font:inherit;color:var(--tx);background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.b-oggi{background:var(--ac2);color:#2b1a02;border-color:var(--ac2);font-weight:700}
+.side{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;display:grid;gap:12px}
+.side>details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);cursor:pointer;min-height:48px;font-weight:600}
+.side>details>summary::-webkit-details-marker{display:none}
+.side>details>summary::after{content:"▾";color:var(--ac);font-size:1.15rem;transform:rotate(-90deg);transition:transform .15s}
+.side>details[open]>summary::after{transform:rotate(0)}
+.meta{color:var(--mu);font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{min-height:38px;padding:5px 12px;border-radius:99px;font-size:.9rem}
+.chip.on{background:var(--ac);color:#10241a;border-color:var(--ac)}
+.pg{height:6px;background:var(--sf2);border-radius:3px}.pg i{display:block;height:100%;background:var(--ac);border-radius:3px;width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.card h3{font-size:1.1rem}
+.card.seen{opacity:.5}.card.seen h3{text-decoration:line-through}
+.ck{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--ln);display:grid;place-items:center;color:#10241a;font-weight:700}
+.card.seen .ck{background:var(--ac);border-color:var(--ac)}
+.tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;border:1px solid var(--ln);margin:4px 4px 0 0}
+.tag.hot{color:var(--bad);border-color:var(--bad)}.tag.ad{color:var(--ac2);border-color:var(--ac2)}
+.next{grid-column:1/-1;background:var(--sf2);border:1px solid var(--ac2);border-radius:14px;padding:14px;display:grid;gap:8px}
+.next h3{font-size:1.4rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pri{background:var(--ac);color:#10241a;border-color:var(--ac);font-weight:600}
+.empty{color:var(--mu);padding:30px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Cosa faccio sabato?</h1><button class="b-oggi" id="go">Sorprendimi</button></header>
+<aside class="side"><details open><summary>Filtri</summary><div style="display:grid;gap:12px;margin-top:10px">
+<div class="meta" id="cnt"></div>
+<div><div class="meta">Meteo</div><div class="chips" data-g="w"><button class="chip" data-v="">Qualsiasi</button><button class="chip" data-v="s">☀️ Sole</button><button class="chip" data-v="p">🌧️ Pioggia</button><button class="chip" data-v="f">❄️ Freddo</button></div></div><div><div class="meta">Con chi</div><div class="chips" data-g="c"><button class="chip" data-v="">Qualsiasi</button><button class="chip" data-v="s">Solo</button><button class="chip" data-v="c">Coppia</button><button class="chip" data-v="a">Amici</button><button class="chip" data-v="f">Famiglia</button></div></div><div><div class="meta">Tempo</div><div class="chips" data-g="h"><button class="chip" data-v="">Qualsiasi</button><button class="chip" data-v="h">Poche ore</button><button class="chip" data-v="m">Mezza giornata</button><button class="chip" data-v="g">Giornata</button></div></div><div><div class="meta">Budget</div><div class="chips" data-g="b"><button class="chip" data-v="">Qualsiasi</button><button class="chip" data-v="0">Gratis</button><button class="chip" data-v="1">fino a €</button><button class="chip" data-v="2">fino a €€</button></div></div><div><div class="meta">Dove</div><div class="chips" data-g="z"><button class="chip" data-v="">Ovunque</button><button class="chip" data-v="Casa">Casa</button><button class="chip" data-v="Luinese">Luinese</button><button class="chip" data-v="Varese">Varese</button><button class="chip" data-v="Varesotto">Varesotto</button><button class="chip" data-v="Lombardia">Lombardia</button><button class="chip" data-v="Fuori">Fuori regione</button></div></div>
+<div class="meta">Pensato per chi parte da Cassano Valcuvia, Porto Ceresio e Porto Valtravaglia. Controlla sempre orari, prenotazioni e meteo prima di partire.</div>
+</div></details></aside>
+<main><div class="grid" id="list"></div></main>
+</div>
+<script>
+const RAW=`Poker a casa|Serata di Texas Hold’em tra amici con fiches, snack e posta simbolica.|spf|a|h|0|Casa
+Risiko a casa|Conquista il mondo con gli amici: servono pazienza e snack.|spf|acf|h|0|Casa
+Monopoly a casa|Il classico da tavolo, ottimo con amici o famiglia.|spf|acf|h|0|Casa
+Film a casa|Scegli un film dalla lista, popcorn e divano.|spf|scaf|h|0|Casa
+Maratona Marvel o DC|Apri il Marvel & DC Tracker e guarda il prossimo titolo da vedere.|spf|scaf|h|0|Casa
+Serata giochi da tavolo|Carte, Catan, Dixit o quello che hai nell’armadio.|spf|scaf|h|0|Casa
+Cena a casa con il Ricettario|Apri il Ricettario, scegli un menu e invita qualcuno.|spf|ca|h|1|Casa
+Ping pong|A casa, al circolo o all’oratorio: cerca un tavolo vicino e sfidatevi.|spf|scaf|h|0|Luinese|ping pong Luino
+Pomeriggio al lago|Lungolago di Luino, Maccagno o Porto Valtravaglia: passeggiata, gelato e sdraio se c’è sole.|sf|scaf|hm|0|Luinese|lungolago Porto Valtravaglia
+Luino: lungolago e centro|Passeggiata sul lago, caffè e vetrine, poi aperitivo o cena in zona.|sf|scaf|h|1|Luinese|Luino lungolago
+Maccagno e Lago Delio|Borgo sul lago e camminata facile fino al Lago Delio.|s|scaf|m|0|Luinese|Maccagno Lago Delio
+Monteviasco|Borgo raggiungibile solo a piedi o con la funivia da Ponte di Piero; verifica funzionamento.|sf|sca|m|1|Luinese|funivia Monteviasco
+Sasso del Ferro da Laveno|Funivia da Laveno e panorama su lago e Alpi.|sf|scaf|m|2|Luinese|Funivia Sasso del Ferro Laveno
+Eremo di Santa Caterina del Sasso|Eremo a picco sul lago a Leggiuno, scendi a piedi o con l’ascensore.|spf|scaf|h|1|Luinese|Santa Caterina del Sasso
+MIDeC, Museo della ceramica|Design ceramico a Laveno, comodo se piove.|pf|sca|h|1|Luinese|MIDeC Laveno
+Sentiero Belvedere Luino–Colmegna|Camminata sulla cornice del lago, facile e panoramica.|sf|sca|m|0|Luinese|sentiero Luino Colmegna
+Escursione in Valcuvia|Sentieri e panorami vicino a casa: scegli il livello che preferisci.|sf|sca|m|0|Luinese|sentieri Valcuvia
+Porto Ceresio sul Lago di Lugano|Lungolago, caffè e eventuale giro in battello (verifica le corse).|s|scaf|hm|1|Varesotto|Porto Ceresio lungolago
+Cena a Luino|Pizza o pesce di lago sul lungolago.|pf|sca|h|2|Luinese|ristorante Luino lungolago
+Cena al birrificio 50&50|Birrificio e tap room di Varese in via Merano 5: verifica orari e se c’è cibo.|pf|sca|h|1|Varese|birrificio 50&50 Varese
+Brewpub Birrificio Settimo|Carnago: birre artigianali e cucina, ogni tanto serate a tema.|pf|sca|h|2|Varesotto|Birrificio Settimo Carnago
+Luppoli e Uva|Birra e vino a Masnago (Varese), verifica apertura e programma.|pf|sca|h|1|Varese|Luppoli e Uva Varese
+Hamburgeria vicino a casa|Apri la mappa e scegli un’hamburgeria a Luino o Laveno con buone recensioni.|pf|sca|h|1|Luinese|hamburgeria Luino
+Hamburgeria a Varese|Per una serata in città, scegli un’hamburgeria con buone recensioni.|pf|sca|h|2|Varese|hamburgeria Varese
+Cena marocchina|Tajine e cous cous: scegli un ristorante marocchino a Varese.|pf|sca|h|2|Varese|ristorante marocchino Varese
+Cena indiana|Curry e naan: scegli un ristorante indiano tra Varese e Luino.|pf|sca|h|2|Varese|ristorante indiano Varese
+Cena giapponese|Sushi o ramen a Luino, Laveno o Varese.|pf|sca|h|2|Luinese|sushi Luino
+Cena messicana|Tacos e burritos in un locale messicano a Varese.|pf|sca|h|2|Varese|ristorante messicano Varese
+Cena greca o libanese|Mezze e grigliate: scegli un locale a Varese o dintorni.|pf|sca|h|2|Varese|ristorante greco libanese Varese
+Paintball a Golasecca|Campo vicino a Sesto Calende, serve squadra (6+ persone è l’ideale).|sf|a|m|2|Varesotto|paintball Golasecca
+Paintball Varese (Sumirago)|Campo nel bosco e speedball ad Albizzate, vicino a Varese.|sf|a|m|2|Varesotto|Paintball Varese Sumirago
+Laser tag nel bosco a Tradate|Battaglie con armi laser/softair in un bosco, da prenotare.|sf|af|m|2|Varesotto|laser tag Tradate
+Escape Room Varese|A Gazzada Schianno, via San Giorgio 29, partite di 60 minuti.|pf|caf|h|2|Varesotto|Escape Room Varese Gazzada Schianno
+Sato Code: escape game per Varese|Caccia agli indizi per le vie del centro storico, circa un’ora.|sf|caf|h|1|Varese|Sato Code Varese
+Go-kart Kart1 a Cassano Magnago|Pista indoor con kart elettrici, via Tintoretto 12 (verifica che sia aperta).|pf|a|h|2|Varesotto|Kart1 Cassano Magnago
+Kartodromo Pista Verde|Pista all’aperto a Induno Olona con noleggio kart.|s|a|h|2|Varesotto|Kartodromo Pista Verde Induno Olona
+Bowling Varese|In via Belforte: piste, biliardi, sala giochi arcade e pizzeria.|pf|scaf|h|2|Varese|Bowling Varese via Belforte
+Bowling Bingo World Arsago|Bowling a Arsago Seprio, a una mezz’ora circa da Varese.|pf|caf|h|2|Varesotto|Bowling Bingo World Arsago Seprio
+Biliardo e sala giochi|Biliardi, air hockey e arcade anche al Bowling Varese; oppure cerca un biliardo in zona.|pf|sca|h|1|Varese|biliardo sala giochi Varese
+Freccette|Cerca un pub con bersagli per le freccette a Luino o Varese.|pf|a|h|1|Luinese|pub freccette Luino
+Arrampicata: palestra di roccia Il Cinzanino|Falesia a Maccagno sul lago, gestita dal CAI Luino: informati su accessi e corsi.|s|sca|m|0|Luinese|Palestra di roccia Il Cinzanino Maccagno
+Via ferrata Picasass a Baveno|Ferrata facile sul Lago Maggiore: servono imbrago, casco e set da ferrata.|s|sca|g|1|Fuori|via ferrata Picasass Baveno
+Via ferrata Montorfano a Mergozzo|Più impegnativa, vista sui laghi: solo con esperienza e attrezzatura.|s|sca|g|1|Fuori|via ferrata Montorfano Mergozzo
+Windsurf e kitesurf a Maccagno e Pino|Spot del Lago Maggiore con scuole e lezioni (La Darsena a Tronzano, Maccagno).|s|sca|hm|2|Luinese|windsurf Maccagno Pino Tronzano
+Windsurf ad Arolo|Lezione privata sul Lago Maggiore, sponda varesina.|s|sca|h|2|Luinese|windsurf Arolo Leggiuno
+Varese: Sacro Monte e Campo dei Fiori|Salita al Sacro Monte e passeggiata nel parco regionale.|sf|scaf|m|0|Varese|Sacro Monte di Varese
+Villa Panza a Varese|Villa e collezione d’arte contemporanea (FAI), tra giardini e sale.|pf|sca|h|1|Varese|Villa Panza Varese
+Lago di Varese e ciclabile|Pedalata o passeggiata attorno al lago, con pausa a Gavirate.|s|scaf|m|0|Varesotto|ciclabile Lago di Varese Gavirate
+Castelseprio e Abbazia di Torba|Sito UNESCO e abbazia FAI, un viaggio nell’alto medioevo.|sf|scaf|m|1|Varesotto|Castelseprio Abbazia di Torba
+Rocca di Angera|Fortezza sul Lago Maggiore con il Museo della Bambola.|spf|scaf|m|2|Varesotto|Rocca di Angera
+Sesto Calende e Ticino|Passeggiata sul lago e sul fiume, battello su richiesta.|sf|scaf|m|0|Varesotto|Sesto Calende lungolago
+Como e il lago|Lungolago, funicolare per Brunate e gelato; nel periodo natalizio anche mercatini.|sf|sca|g|2|Lombardia|Como lungolago
+Varenna e Lecco|Borgo sul lago con passeggiata a Villa Monastero.|s|sca|g|2|Lombardia|Varenna
+Bergamo Alta|Funicolare, mura veneziane e polenta: in treno o in auto.|sf|sca|g|2|Lombardia|Bergamo Alta
+Sirmione sul Garda|Castello scaligero, Grotte di Catullo e lungolago.|s|sca|g|3|Lombardia|Sirmione
+Monza: Parco e Villa Reale|Giro nell’enorme parco e visita alla Villa Reale.|s|scaf|m|1|Lombardia|Villa Reale Monza
+Crespi d’Adda|Villaggio operaio patrimonio UNESCO, passeggiata nella storia.|sf|sca|m|0|Lombardia|Crespi d’Adda
+Milano: Navigli e aperitivo|Passeggiata tra Navigli e Darsena, poi aperitivo sul canale.|sf|sca|h|2|Lombardia|Navigli Milano
+Milano: Duomo e centro|Galleria, Duomo e vetrine; mercatini nel periodo natalizio.|spf|sca|h|1|Lombardia|Duomo di Milano
+Milano: Pinacoteca di Brera|Capolavori in un palazzo splendido, poi un caffè a Brera.|pf|sc|h|1|Lombardia|Pinacoteca di Brera
+Milano: Museo della Scienza|Sottomarino, treni e laboratori, per curiosi di ogni età.|pf|scaf|m|2|Lombardia|Museo Nazionale della Scienza e della Tecnologia Milano
+Milano: HangarBicocca|Installazioni monumentali in un ex stabilimento, ingresso gratuito.|pf|sca|h|0|Lombardia|HangarBicocca
+QC Terme Milano|Vasche e sauna in città, ideale con il freddo.|pf|sc|m|3|Lombardia|QC Terme Milano
+Cremona|Città dei violini, Torrazzo e torrone.|sf|sca|g|2|Lombardia|Cremona centro
+Stresa e Isole Borromee|Battello tra isole e giardini sul Lago Maggiore (sponda piemontese).|s|sca|g|3|Fuori|Isole Borromee Stresa`;
+const D=RAW.split("\n").map(l=>{const[t,d,w,c,h,b,z,q]=l.split("|");return{t,d,w,c,h,b:+b,z,q}});
+const L=["Gratis","€","€€","€€€"],T={h:"Poche ore",m:"Mezza giornata",g:"Giornata"};
+const F={w:"",c:"",h:"",b:"",z:""};
+let cur=null,used=new Set(),M=[];
+const $=id=>document.getElementById(id);
+const ok=d=>(!F.w||d.w.includes(F.w))&&(!F.c||d.c.includes(F.c))&&(!F.h||d.h.includes(F.h))&&(F.b===""||d.b<=+F.b)&&(!F.z||d.z===F.z);
+const tags=d=>`<span class="tag">${d.z==="Fuori"?"Fuori regione":d.z}</span><span class="tag">${T[d.h[0]]}</span><span class="tag ${d.b===0?"hot":"ad"}">${L[d.b]}</span>${d.z==="Casa"?"":`<a class="tag" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.q||d.t+" "+d.z)}">Apri su Maps</a>`}`;
+function render(){
+  M=D.filter(ok);
+  $("cnt").textContent=M.length+" idee con questi filtri";
+  let h="";
+  if(cur)h=`<div class="next"><div class="meta">Sabato fai questo</div><h3>${cur.t}</h3><div>${cur.d}</div><div>${tags(cur)}</div><div class="row"><button class="pri" id="alt">Un’altra!</button><button id="cl">Chiudi</button></div></div>`;
+  $("list").innerHTML=h+(M.length?M.map(d=>`<div class="card" data-i="${D.indexOf(d)}"><div><h3>${d.t}</h3><div class="meta">${d.d}</div>${tags(d)}</div></div>`).join(""):`<div class="empty">Nessuna idea con questi filtri: allarga qualcosa.</div>`);
+  document.querySelectorAll(".chips").forEach(g=>g.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",F[g.dataset.g]===b.dataset.v)));
+}
+function pick(){
+  if(!M.length){render();return}
+  let p=M.filter(d=>!used.has(d.t));if(!p.length){used.clear();p=M}
+  cur=p[Math.floor(Math.random()*p.length)];used.add(cur.t);render();window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;F[g.dataset.g]=b.dataset.v;cur=null;render()}));
+$("go").addEventListener("click",pick);
+$("list").addEventListener("click",e=>{
+  if(e.target.closest("a"))return;
+  if(e.target.closest("#alt"))return pick();
+  if(e.target.closest("#cl")){cur=null;return render()}
+  const c=e.target.closest(".card");if(c){cur=D[+c.dataset.i];render();window.scrollTo({top:0,behavior:"smooth"})}
+});
+render();
+try{if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}
+</script>
+</body>
+</html>
